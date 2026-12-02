@@ -19,6 +19,7 @@ describe("exhaustiveness assertion", () => {
 	it("accepts only never and never returns", () => {
 		// Arrange
 		expect.hasAssertions();
+
 		const input = "unhandled";
 
 		// Act
@@ -30,6 +31,7 @@ describe("exhaustiveness assertion", () => {
 		// Assert
 		expectTypeOf(assertNever).parameters.toEqualTypeOf<[value: never]>();
 		expectTypeOf(assertNever).toEqualTypeOf<(value: never) => never>();
+
 		expect(assertUnhandled).toThrow("Unexpected value: unhandled");
 	});
 

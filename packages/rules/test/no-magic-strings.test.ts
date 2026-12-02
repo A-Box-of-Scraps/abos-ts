@@ -32,6 +32,7 @@ describe("no-magic-strings", () => {
 
 		// Assert
 		expect(messages).toMatchObject(errors.map((error) => ({ ...error, ruleId: "abos/no-magic-strings" })));
+
 		for (const message of messages) {
 			expect(message.fix).toBeUndefined();
 			expect(message.suggestions).toBeUndefined();
@@ -41,6 +42,7 @@ describe("no-magic-strings", () => {
 	it("reports the literal's location", () => {
 		// Arrange
 		expect.hasAssertions();
+
 		const code = 'status === "enabled"';
 
 		// Act

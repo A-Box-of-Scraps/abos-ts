@@ -9,6 +9,7 @@ describe("enum values", () => {
 	it.each([Status.Enabled, Status.Disabled])("narrows and parses the member %j", (member) => {
 		// Arrange
 		expect.hasAssertions();
+
 		const input: unknown = member;
 
 		// Act
@@ -17,7 +18,9 @@ describe("enum values", () => {
 
 		// Assert
 		assert.ok(accepted);
+
 		expect(parsed).toBe(member);
+
 		expectTypeOf<Status>().toEqualTypeOf<"enabled" | typeof Status.Disabled>();
 		expectTypeOf(input).toEqualTypeOf<Status>();
 		expectTypeOf(parsed).toEqualTypeOf<Status>();
@@ -37,6 +40,7 @@ describe("enum values", () => {
 
 			// Assert
 			assert.equal(accepted, false);
+
 			expect(parse).toThrow(TypeError);
 		},
 	);

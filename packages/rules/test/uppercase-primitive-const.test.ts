@@ -17,6 +17,7 @@ describe("uppercase-primitive-const", () => {
 	it.each(["names.js", "initializers.js", "bindings.js"])("allows %s", async (file) => {
 		// Arrange
 		expect.hasAssertions();
+
 		const code = await readFixture(`valid/${file}`);
 
 		// Act
@@ -35,6 +36,7 @@ describe("uppercase-primitive-const", () => {
 	])("reports only the offending bindings in $file", async ({ file, names }) => {
 		// Arrange
 		expect.hasAssertions();
+
 		const code = await readFixture(`invalid/${file}`);
 
 		// Act

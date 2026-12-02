@@ -19,6 +19,7 @@ describe("rules with the ESLint TypeScript parser", () => {
 	it.each(typescriptValid)("allows $name", ({ code, filename, options }) => {
 		// Arrange
 		expect.hasAssertions();
+
 		const rules: Linter.RulesRecord = { [duplicateRule]: ["error", ...(options ?? [])] };
 
 		// Act
@@ -31,6 +32,7 @@ describe("rules with the ESLint TypeScript parser", () => {
 	it.each(typescriptInvalid)("reports $name", ({ code, filename, options, errors }) => {
 		// Arrange
 		expect.hasAssertions();
+
 		const rules: Linter.RulesRecord = { [duplicateRule]: ["error", ...(options ?? [])] };
 
 		// Act
@@ -48,6 +50,7 @@ describe("rules with the ESLint TypeScript parser", () => {
 	it("runs the plugin rules together on a TypeScript module", () => {
 		// Arrange
 		expect.hasAssertions();
+
 		const rules = Object.fromEntries(Object.keys(pluginRules).map((name) => [`abos/${name}`, "error" as const]));
 		const code = [
 			"export const retries: number = 3;",

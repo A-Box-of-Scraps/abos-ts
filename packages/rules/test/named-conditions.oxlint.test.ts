@@ -11,6 +11,7 @@ describe("named-conditions in Oxlint", () => {
 	it.each([...valid, ...typescriptValid])("allows $name", (testCase) => {
 		// Arrange
 		expect.hasAssertions();
+
 		const tester = new RuleTester();
 
 		// Act
@@ -25,6 +26,7 @@ describe("named-conditions in Oxlint", () => {
 	it.each([...invalid, ...typescriptInvalid])("reports $name", (testCase) => {
 		// Arrange
 		expect.hasAssertions();
+
 		const tester = new RuleTester();
 
 		// Act

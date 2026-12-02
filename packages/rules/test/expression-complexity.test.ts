@@ -32,6 +32,7 @@ describe("expression-complexity", () => {
 
 		// Assert
 		expect(messages).toHaveLength(count);
+
 		for (const message of messages) {
 			expect(message).toMatchObject({
 				ruleId: "abos/expression-complexity",

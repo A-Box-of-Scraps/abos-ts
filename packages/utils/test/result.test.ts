@@ -5,6 +5,7 @@ describe("result helpers", () => {
 	it("creates a success and preserves the value reference", () => {
 		// Arrange
 		expect.hasAssertions();
+
 		const value = { state: "ready" };
 
 		// Act
@@ -13,6 +14,7 @@ describe("result helpers", () => {
 		// Assert
 		expect(result).toStrictEqual({ ok: true, value });
 		expect(result.value).toBe(value);
+
 		expectTypeOf(result.ok).toEqualTypeOf<true>();
 		expectTypeOf(result.value).toEqualTypeOf<typeof value>();
 		expectTypeOf(result).toExtend<Result<typeof value, Error>>();
@@ -21,6 +23,7 @@ describe("result helpers", () => {
 	it("creates a failure and preserves the error reference", () => {
 		// Arrange
 		expect.hasAssertions();
+
 		const error = new Error("Failed");
 
 		// Act
@@ -29,6 +32,7 @@ describe("result helpers", () => {
 		// Assert
 		expect(result).toStrictEqual({ ok: false, error });
 		expect(result.error).toBe(error);
+
 		expectTypeOf(result.ok).toEqualTypeOf<false>();
 		expectTypeOf(result.error).toEqualTypeOf<Error>();
 		expectTypeOf(result).toExtend<Result<string, Error>>();
@@ -44,6 +48,7 @@ describe("result helpers", () => {
 
 		// Assert
 		expect(result.error).toBe("cancelled");
+
 		expectTypeOf(result.error).toEqualTypeOf<"cancelled" | "timeout">();
 		expectTypeOf(success.value).toEqualTypeOf<string>();
 	});
@@ -77,6 +82,7 @@ describe("result helpers", () => {
 				expectTypeOf(result.error).toEqualTypeOf<Error>();
 				expectTypeOf(result).not.toHaveProperty("value");
 			}
+
 			expect(result).toHaveProperty("ok");
 		},
 	);

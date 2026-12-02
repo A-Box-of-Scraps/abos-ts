@@ -90,6 +90,7 @@ describe("no-shallow-type-predicate reports", () => {
 	it.each(reportedCases)("reports $name", ({ code, messageId }) => {
 		// Arrange
 		expect.hasAssertions();
+
 		const tester = new RuleTester();
 
 		// Act
@@ -154,6 +155,7 @@ describe("no-shallow-type-predicate exclusions", () => {
 	])("leaves $name alone", ({ code }) => {
 		// Arrange
 		expect.hasAssertions();
+
 		const tester = new RuleTester();
 
 		// Act

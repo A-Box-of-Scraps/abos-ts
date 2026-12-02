@@ -32,6 +32,7 @@ describe("named-conditions", () => {
 
 		// Assert
 		expect(diagnostics).toMatchObject(errors.map((error) => ({ ...error, ruleId: "abos/named-conditions" })));
+
 		for (const diagnostic of diagnostics) {
 			expect(diagnostic.fix).toBeUndefined();
 			expect(diagnostic.suggestions).toBeUndefined();

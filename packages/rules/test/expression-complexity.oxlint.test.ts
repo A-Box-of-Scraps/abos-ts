@@ -10,6 +10,7 @@ describe("expression-complexity in Oxlint", () => {
 	it.each([...valid, ...typescriptValid])("allows $name", (testCase) => {
 		// Arrange
 		expect.hasAssertions();
+
 		const tester = new RuleTester();
 
 		// Act
@@ -26,6 +27,7 @@ describe("expression-complexity in Oxlint", () => {
 		({ name, code, options, filename, count, operators, max }) => {
 			// Arrange
 			expect.hasAssertions();
+
 			const tester = new RuleTester();
 
 			// Act

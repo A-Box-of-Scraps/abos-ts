@@ -39,6 +39,7 @@ describe("no-duplicate-strings", () => {
 			messageId: "duplicateString",
 			message: `This string appears ${occurrences} times. Replace it with a meaningfully named constant.`,
 		})));
+
 		for (const message of messages) {
 			expect(message.fix).toBeUndefined();
 			expect(message.suggestions).toBeUndefined();
@@ -48,6 +49,7 @@ describe("no-duplicate-strings", () => {
 	it("reports each occurrence's location", () => {
 		// Arrange
 		expect.hasAssertions();
+
 		const code = "use('long enough');\nuse('long enough');\nuse('long enough');";
 
 		// Act
@@ -64,6 +66,7 @@ describe("no-duplicate-strings", () => {
 	it("keeps counts local to each file", () => {
 		// Arrange
 		expect.hasAssertions();
+
 		const linter = new Linter();
 		const config: Linter.Config = { plugins: { abos: plugin }, rules: { "abos/no-duplicate-strings": "error" } };
 		linter.verify("use('long enough', 'long enough', 'long enough')", config, "first.js");

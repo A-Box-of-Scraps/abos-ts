@@ -27,6 +27,7 @@ test.each([
 test("rolls only unreleased entries into the dated section", () => {
 	// Arrange
 	expect.hasAssertions();
+
 	const previous = "## [0.1.0] - 2025-01-01\n\nOld release.\n";
 	const changes = "### Added\n\n- New feature.\n";
 	const changelog = `# Changelog\n\n## [Unreleased]\n\n${changes}\n${previous}`;
@@ -41,6 +42,7 @@ test("rolls only unreleased entries into the dated section", () => {
 test("releases an empty Unreleased section without duplicating an existing release", () => {
 	// Arrange
 	expect.hasAssertions();
+
 	const changelog = "## [Unreleased]\r\n";
 
 	// Act
@@ -54,6 +56,7 @@ test("releases an empty Unreleased section without duplicating an existing relea
 test("reads all versions, not just the latest tag", async () => {
 	// Arrange
 	expect.hasAssertions();
+
 	const metadata = { versions: { "0.1.0": {}, "2.0.0": {} }, "dist-tags": { latest: "0.1.0" } };
 	vi.stubGlobal("fetch", async () => Response.json(metadata));
 
@@ -73,6 +76,7 @@ test.each([
 ])("rejects malformed registry metadata: $metadata", async ({ metadata }) => {
 	// Arrange
 	expect.hasAssertions();
+
 	vi.stubGlobal("fetch", async () => Response.json(metadata));
 
 	// Act
@@ -85,6 +89,7 @@ test.each([
 test("treats a registry 404 as unpublished", async () => {
 	// Arrange
 	expect.hasAssertions();
+
 	const notFound = 404;
 	vi.stubGlobal("fetch", async () => new Response(undefined, { status: notFound }));
 
@@ -98,6 +103,7 @@ test("treats a registry 404 as unpublished", async () => {
 test("aborts on registry errors instead of treating the package as new", async () => {
 	// Arrange
 	expect.hasAssertions();
+
 	const unavailable = 503;
 	vi.stubGlobal("fetch", async () => new Response(undefined, { status: unavailable }));
 
