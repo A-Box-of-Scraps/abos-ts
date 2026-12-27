@@ -1,0 +1,24 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>A-Box-of-Scraps/renovate-config"],
+  "packageRules": [
+    {
+      "matchPackageNames": ["dprint"],
+      "groupName": "dprint CLI and build approval"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^dprint\\.json$/"],
+      "matchStrings": ["\"npm:(?<depName>@dprint/[a-z0-9-]+)@(?<currentValue>[^\"]+)\""],
+      "datasourceTemplate": "npm"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^pnpm-workspace\\.yaml$/"],
+      "matchStrings": ["(?<depName>dprint)@(?<currentValue>[0-9.]+): true"],
+      "datasourceTemplate": "npm"
+    }
+  ]
+}
