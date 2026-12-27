@@ -19,7 +19,7 @@
     "pnpm-lock.yaml"
   ],
   "plugins": [
-    "npm:@dprint/json@0.26.0",
+    "npm:@dprint/json@0.28.3",
     "npm:@dprint/markdown@0.29.0",
     "npm:@dprint/typescript@0.101.0"
   ]
