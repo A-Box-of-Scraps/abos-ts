@@ -7,6 +7,12 @@
       "minimumReleaseAge": "1 day"
     },
     {
+      "description": "Keep TypeScript 6 for the @typescript-eslint/parser declarations.",
+      "matchFileNames": ["packages/rules/package.json"],
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
+    },
+    {
       "matchPackageNames": ["dprint"],
       "groupName": "dprint CLI and build approval"
     }
