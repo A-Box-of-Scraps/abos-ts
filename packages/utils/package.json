@@ -33,6 +33,9 @@
     "build": "node ../../scripts/build-package.ts",
     "prepack": "pnpm run build"
   },
+  "engines": {
+    "node": "^22.24.0 || ^24.24.0 || ^26.15.1"
+  },
   "publishConfig": {
     "access": "public"
   }
