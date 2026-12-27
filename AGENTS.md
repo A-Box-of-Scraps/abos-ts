@@ -19,13 +19,15 @@ test/
 .gitattributes
 .gitignore
 .jscpd.json
+.node-version
 AGENTS.md
 dprint.json
 knip.json
 LICENSE
 oxlint.config.ts
 package.json
-package-lock.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
 README.md
 tsconfig.json
 vite.config.ts
@@ -38,7 +40,7 @@ vitest.config.ts
 
 ## Verification
 
-At least `npm run check` must pass to validate changes.
+At least `pnpm run check` must pass to validate changes.
 
 ## Commits & Pull Requests
 
