@@ -3,6 +3,10 @@
   "extends": ["github>A-Box-of-Scraps/renovate-config"],
   "packageRules": [
     {
+      "matchDatasources": ["npm"],
+      "minimumReleaseAge": "1 day"
+    },
+    {
       "matchPackageNames": ["dprint"],
       "groupName": "dprint CLI and build approval"
     }
