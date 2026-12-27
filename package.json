@@ -2,7 +2,7 @@
   "name": "abos-ts",
   "version": "0.1.0",
   "private": true,
-  "description": "TypeScripts utilities and lint rules shared across projects.",
+  "description": "TypeScript lint rules shared across projects.",
   "homepage": "https://github.com/A-Box-of-Scraps/abos-ts#readme",
   "bugs": {
     "url": "https://github.com/A-Box-of-Scraps/abos-ts/issues"
@@ -22,8 +22,6 @@
     "check": "pnpm --silent run build && pnpm --silent run format:check && pnpm --silent run typecheck && pnpm --silent run lint && pnpm --silent run test:coverage && pnpm --silent run check:unused && pnpm --silent run check:duplicates",
     "check:duplicates": "jscpd --fail-on-empty --no-tips",
     "check:unused": "knip",
-    "example:enum": "node packages/utils/examples/enum.ts",
-    "example:explicit-state": "node packages/utils/examples/explicit-state.ts",
     "format": "dprint fmt",
     "format:check": "dprint check",
     "lint": "oxlint --config oxlint.config.ts .",

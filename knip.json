@@ -22,11 +22,6 @@
       "ignoreFiles": [
         "test/fixtures/**"
       ]
-    },
-    "packages/utils": {
-      "entry": [
-        "examples/**/*.ts"
-      ]
     }
   }
 }

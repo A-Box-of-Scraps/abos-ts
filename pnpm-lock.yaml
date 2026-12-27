@@ -252,8 +252,6 @@ importers:
         specifier: ~6.0.3
         version: 6.0.3
 
-  packages/utils: {}
-
 packages:
 
   '@babel/helper-string-parser@7.29.20':
