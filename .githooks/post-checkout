@@ -11,5 +11,5 @@ if [ "$branch_checkout" != "1" ]; then
     exit 0
 fi
 
-npm ci
-npm run build
+pnpm install --frozen-lockfile
+pnpm run build

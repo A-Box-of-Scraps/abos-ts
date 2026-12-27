@@ -32,7 +32,7 @@
   ],
   "scripts": {
     "build": "node ../../scripts/build-package.ts",
-    "prepack": "npm run build"
+    "prepack": "pnpm run build"
   },
   "dependencies": {
     "@types/eslint": "^9.6.1"

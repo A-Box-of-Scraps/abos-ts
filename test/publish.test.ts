@@ -1,8 +1,23 @@
-import { publishedVersions, releaseChangelog, shouldPublish } from "#scripts/publish";
+import { publicWorkspaces, publishedVersions, releaseChangelog, shouldPublish } from "#scripts/publish";
+import { resolve } from "node:path";
 import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
 	vi.unstubAllGlobals();
+});
+
+test("pnpm workspace discovery includes both packages but excludes the private root", async () => {
+	// Arrange
+	expect.hasAssertions();
+
+	// Act
+	const workspaces = await publicWorkspaces();
+	const paths = workspaces.map((workspace) => workspace.path);
+
+	// Assert
+	expect(paths).toContain(resolve("packages/rules"));
+	expect(paths).toContain(resolve("packages/utils"));
+	expect(paths).not.toContain(resolve("."));
 });
 
 test.each([

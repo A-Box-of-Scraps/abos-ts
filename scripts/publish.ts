@@ -13,9 +13,9 @@ const minimumPublishedVersions = 1;
 
 interface Workspace {
 	name: string;
-	location: string;
+	path: string;
 	version: string;
-	private?: boolean;
+	private: boolean;
 }
 
 function isWorkspace(value: unknown): value is Workspace {
@@ -23,18 +23,18 @@ function isWorkspace(value: unknown): value is Workspace {
 		return false;
 	}
 	return "name" in value && typeof value.name === "string"
-		&& "location" in value && typeof value.location === "string"
+		&& "path" in value && typeof value.path === "string"
 		&& "version" in value && typeof value.version === "string"
-		&& (!("private" in value) || typeof value.private === "boolean");
+		&& "private" in value && typeof value.private === "boolean";
 }
 
 async function publicWorkspaces(): Promise<Workspace[]> {
-	const { stdout } = await exec("npm", ["query", ".workspace"]);
+	const { stdout } = await exec("pnpm", ["-r", "list", "--depth", "-1", "--json"]);
 	const data: unknown = JSON.parse(stdout);
 	if (!Array.isArray(data) || !data.every(isWorkspace)) {
-		throw new Error("Invalid npm workspace list");
+		throw new Error("Invalid pnpm workspace list");
 	}
-	return data.filter((workspace) => workspace.private !== true);
+	return data.filter((workspace) => !workspace.private);
 }
 
 function registryVersions(metadata: unknown, name: string): string[] {
@@ -87,21 +87,21 @@ function releaseChangelog(changelog: string, version: string, date: string): str
 	return changelog.replace(heading, `## [Unreleased]${newline}${newline}## [${version}] - ${date}`);
 }
 
-async function publish(name: string, version: string): Promise<void> {
-	const args = ["publish", "--workspace", name, "--registry", registry];
-	// Leave the stable tag implicit so npm can reject a stale release if the registry changed since lookup.
+async function publish(directory: string, version: string): Promise<void> {
+	// The workflow verifies the branch and revision before we edit the changelog.
+	const args = ["--dir", directory, "publish", "--no-git-checks", "--registry", registry];
 	if (prerelease(version) !== null) {
 		args.push("--tag", "next");
 	}
-	await runCommand("npm", args);
+	await runCommand("pnpm", args);
 }
 
-async function publishWorkspace({ name, location, version }: Workspace, date: string): Promise<void> {
-	const path = join(location, "CHANGELOG.md");
+async function publishWorkspace({ path: directory, version }: Workspace, date: string): Promise<void> {
+	const path = join(directory, "CHANGELOG.md");
 	const original = await readFile(path, "utf8");
 	await writeFile(path, releaseChangelog(original, version, date));
 	try {
-		await publish(name, version);
+		await publish(directory, version);
 	} catch (error) {
 		await writeFile(path, original);
 		throw error;
@@ -133,4 +133,4 @@ if (import.meta.main) {
 	await main();
 }
 
-export { publishedVersions, releaseChangelog, shouldPublish };
+export { publicWorkspaces, publishedVersions, releaseChangelog, shouldPublish };

@@ -16,7 +16,7 @@
     "textWrap": "always"
   },
   "excludes": [
-    "**/*-lock.json"
+    "pnpm-lock.yaml"
   ],
   "plugins": [
     "npm:@dprint/json@0.26.0",

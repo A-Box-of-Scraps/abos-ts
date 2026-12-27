@@ -31,7 +31,7 @@
   ],
   "scripts": {
     "build": "node ../../scripts/build-package.ts",
-    "prepack": "npm run build"
+    "prepack": "pnpm run build"
   },
   "publishConfig": {
     "access": "public"
