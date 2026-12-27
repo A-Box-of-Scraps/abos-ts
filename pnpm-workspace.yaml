@@ -2,7 +2,7 @@ packages:
   - 'packages/*'
 
 allowBuilds:
-  dprint@0.65.0: true
+  dprint@0.67.2: true
 
 # The parser declarations import the TypeScript 6 API but omit this peer.
 packageExtensions:
