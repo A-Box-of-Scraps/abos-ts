@@ -51,8 +51,7 @@ examples and configuration options.
 
 ## Changelog
 
-All notable changes to this package are documented
-[HERE](https://github.com/A-Box-of-Scraps/abos-ts/blob/HEAD/packages/rules/CHANGELOG.md).
+See the [changelog](https://github.com/A-Box-of-Scraps/abos-ts/blob/HEAD/packages/rules/CHANGELOG.md) for all notable changes.
 
 ## License
 
