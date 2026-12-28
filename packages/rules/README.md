@@ -46,7 +46,7 @@ export default defineConfig({
 
 ## Rules
 
-Browse the [rule reference](https://github.com/A-Box-of-Scraps/abos-ts/blob/HEAD/packages/rules/docs/README.md) for
+Browse the [table of contents](https://github.com/A-Box-of-Scraps/abos-ts/blob/HEAD/packages/rules/docs/README.md) for
 examples and configuration options.
 
 ## Changelog
