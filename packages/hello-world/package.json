@@ -1,0 +1,30 @@
+{
+  "name": "@a-box-of-scraps/ts-hello-world",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hello world!",
+  "homepage": "https://github.com/A-Box-of-Scraps/abos-ts#readme",
+  "bugs": {
+    "url": "https://github.com/A-Box-of-Scraps/abos-ts/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/A-Box-of-Scraps/abos-ts.git"
+  },
+  "license": "MIT",
+  "author": "A Box of Scraps",
+  "type": "module",
+  "imports": {
+    "#src/*": "./src/*.ts"
+  },
+  "exports": {
+    "types": "./dist/index.d.ts",
+    "import": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-package.ts"
+  },
+  "engines": {
+    "node": "^22.24.0 || ^24.24.0 || ^26.15.1"
+  }
+}

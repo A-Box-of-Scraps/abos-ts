@@ -6,7 +6,7 @@ afterEach(() => {
 	vi.unstubAllGlobals();
 });
 
-test("pnpm workspace discovery includes rules but excludes the private root", async () => {
+test("pnpm workspace discovery includes rules but excludes private workspaces", async () => {
 	// Arrange
 	expect.hasAssertions();
 
@@ -16,6 +16,7 @@ test("pnpm workspace discovery includes rules but excludes the private root", as
 
 	// Assert
 	expect(paths).toContain(resolve("packages/rules"));
+	expect(paths).not.toContain(resolve("packages/hello-world"));
 	expect(paths).not.toContain(resolve("."));
 });
 
